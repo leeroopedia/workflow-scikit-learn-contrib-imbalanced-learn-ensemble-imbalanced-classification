@@ -1,0 +1,37 @@
+# Configuration for comparing all ensemble classifiers
+# =====================================================
+
+data:
+  source: "benchmark"
+  name: "satimage"
+  test_size: 0.25
+  random_state: 42
+
+# When using the compare script, all classifiers below are trained and evaluated
+classifiers:
+  balanced_random_forest:
+    n_estimators: 100
+    sampling_strategy: "all"
+    replacement: true
+    bootstrap: false
+    random_state: 42
+    n_jobs: -1
+
+  balanced_bagging:
+    n_estimators: 50
+    random_state: 42
+    n_jobs: -1
+
+  easy_ensemble:
+    n_estimators: 10
+    random_state: 42
+    n_jobs: -1
+
+  rusboost:
+    n_estimators: 50
+    learning_rate: 1.0
+    random_state: 42
+
+evaluation:
+  plot_confusion_matrix: false
+  output_dir: "outputs"
